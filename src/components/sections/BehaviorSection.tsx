@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useDataStore } from "@/store/dataStore";
-import { Brain, Clock, Volume2, Sparkles } from "lucide-react";
+import { Brain, Clock, Sparkles } from "lucide-react";
 import SectionHeader from "@/components/SectionHeader";
 
 const DAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -15,7 +15,6 @@ export default function BehaviorSection() {
 
   const rawHourlyGrid = analytics?.hourlyByDayOfWeek;
   const toneMetrics = analytics?.toneMetrics;
-  const voiceCallStats = analytics?.voiceCallStats;
 
   const hourlyGrid = useMemo(() => {
     if (rawHourlyGrid && rawHourlyGrid.length === 7) return rawHourlyGrid;
@@ -174,55 +173,6 @@ export default function BehaviorSection() {
           </div>
         </motion.div>
       </div>
-
-      <motion.div
-        className="p-5 md:p-6 rounded-xl border border-[#252B34] bg-[#12151A]"
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 mb-5">
-          <div className="flex items-center gap-2">
-            <Volume2 size={16} className="text-[#34D399]" />
-            <h3 className="text-white text-base font-bold">Voice Telemetry</h3>
-          </div>
-          <span className="text-[#5E6976] text-xs md:text-sm font-normal">— voice presence, call patterns &amp; session durations</span>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <div className="border-l-2 border-[#34D399]/40 pl-4">
-            <span className="text-[#5E6976] text-xs md:text-sm font-bold uppercase tracking-wider block mb-1.5">Total Voice Presence</span>
-            <div className="text-3xl md:text-4xl lg:text-5xl font-black text-white tracking-tight leading-none flex items-baseline gap-1">
-              {voiceCallStats?.totalHours.toLocaleString()}
-              <span className="text-[#5E6976] text-sm md:text-base font-medium">hrs</span>
-            </div>
-          </div>
-
-          <div className="border-l-2 border-[#34D399]/40 pl-4">
-            <span className="text-[#5E6976] text-xs md:text-sm font-bold uppercase tracking-wider block mb-1.5">Avg Call Length</span>
-            <div className="text-3xl md:text-4xl lg:text-5xl font-black text-white tracking-tight leading-none flex items-baseline gap-1">
-              {voiceCallStats?.averageCallMinutes}
-              <span className="text-[#5E6976] text-sm md:text-base font-medium">mins</span>
-            </div>
-          </div>
-
-          <div className="border-l-2 border-[#34D399]/40 pl-4">
-            <span className="text-[#5E6976] text-xs md:text-sm font-bold uppercase tracking-wider block mb-1.5">Longest Session</span>
-            <div className="text-3xl md:text-4xl lg:text-5xl font-black text-white tracking-tight leading-none flex items-baseline gap-1">
-              {((voiceCallStats?.longestCallMinutes ?? 0) / 60).toFixed(1)}
-              <span className="text-[#5E6976] text-sm md:text-base font-medium">hrs</span>
-            </div>
-          </div>
-
-          <div className="border-l-2 border-[#34D399]/40 pl-4">
-            <span className="text-[#5E6976] text-xs md:text-sm font-bold uppercase tracking-wider block mb-1.5">Peak Active Time</span>
-            <div className="text-3xl md:text-4xl lg:text-5xl font-black text-white tracking-tight leading-none flex items-baseline gap-1">
-              {voiceCallStats ? `${voiceCallStats.favoriteCallHour.toString().padStart(2, "0")}:00` : "N/A"}
-              <span className="text-[#5E6976] text-sm md:text-base font-medium font-mono">UTC</span>
-            </div>
-          </div>
-        </div>
-      </motion.div>
     </div>
   );
 }

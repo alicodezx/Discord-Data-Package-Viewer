@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { AlertTriangle, ShieldCheck, Database, CreditCard, Users, MessageSquare, Gamepad2 } from "lucide-react";
+import { AlertTriangle, ShieldCheck, Database, CreditCard, Users, MessageSquare } from "lucide-react";
 import SectionHeader from "@/components/SectionHeader";
 
 export default function InformationSection() {
@@ -21,20 +21,14 @@ export default function InformationSection() {
     {
       icon: Users,
       color: "#34D399",
-      title: "Voice Channel Estimation",
-      content: "Voice call logs (e.g., call durations and connections) are NOT included in the standard Discord Data Export. To provide a voice summary, we estimate metrics using a session-based heuristic: total call duration is calculated at 1 hour of call presence for every 250 text messages sent, bounded by your overall active days. Peak voice times are mapped to your peak text activity hours under the assumption that call times align with messaging."
+      title: "Voice & Quest Data Not Included",
+      content: "Discord's standard data export has no voice call logs, quest history or reward history, so this dashboard does not show statistics for them."
     },
     {
       icon: MessageSquare,
       color: "#9b59b6",
       title: "DM Limits & Sent Messages Only",
-      content: "A major limitation of the Discord Data Export is that message folders contain ONLY your own sent messages. Messages sent to you by friends or server members are not included in the CSVs. Because of this, comparative metrics—like calculating response speed, reply matchups, or who replied first—cannot be determined from your raw files. (These stats are fully simulated in demo mode to showcase conversational possibilities)."
-    },
-    {
-      icon: Gamepad2,
-      color: "#7C8CFF",
-      title: "Quest Telemetry Heuristics",
-      content: "Standard Discord data exports do not record active quest logs or reward histories. To construct the Quests dashboard, we estimate quest participation, stream presence, and reward claim frequencies by cross-referencing your active session timelines and game engagement activity against actual Discord Quest campaign windows."
+      content: "A major limitation of the Discord Data Export is that message folders contain ONLY your own sent messages. Messages sent to you by friends or server members are not included in the CSVs. Because of this, comparative metrics—like calculating response speed, reply matchups, or who replied first—cannot be determined from your raw files."
     },
     {
       icon: AlertTriangle,

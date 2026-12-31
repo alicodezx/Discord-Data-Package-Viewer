@@ -206,36 +206,6 @@ export interface AnalyticsData {
     exclamationPercentage: number;
     avgWordLength: number;
   };
-  voiceCallStats?: {
-    totalHours: number;
-    averageCallMinutes: number;
-    longestCallMinutes: number;
-    favoriteCallHour: number;
-  };
-  dmSpeedMetrics?: {
-    friendId: string;
-    friendName: string;
-    userAvgReplySeconds: number;
-    friendAvgReplySeconds: number;
-    streakDays: number;
-  }[];
-  questStats?: QuestStats;
-}
-
-export interface QuestStats {
-  totalQuestsJoined: number;
-  questsCompleted: number;
-  estimatedRewardsClaimed: number;
-  totalQuestStreamingHours: number;
-  questHistory: {
-    id: string;
-    gameName: string;
-    questName: string;
-    rewardType: string;
-    rewardName: string;
-    completedAt: string;
-    claimed: boolean;
-  }[];
 }
 
 export interface ServerStats {

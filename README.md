@@ -28,15 +28,11 @@ Discord generates unique 64-bit IDs (called "Snowflakes") for users, servers, an
 To find out when you are most active, we map every message's timestamp to a 7 × 24 grid.
 * **How it works:** We read each message date, find its day of the week (0 to 6) and hour of the day (0 to 23). We increment that cell's count. To display it, we find the highest message count in the entire grid to scale and color the block opacities (similar to a GitHub contribution graph).
 
-### 3. Voice Call Estimation (Telemetry Heuristic)
-Discord does not export direct voice connection logs or call duration histories in your standard package.
-* **How it works:** We use a text-to-voice correlation heuristic. We estimate voice presence at a rate of 1 hour of call presence for every 250 sent messages. Peak voice hours are mapped directly to your peak text activity hours, assuming voice participation aligns with text availability.
-
-### 4. Continuous Chat Streaks
+### 3. Continuous Chat Streaks
 We compute how many consecutive days you have sent at least one message on Discord.
 * **How it works:** We sort all messaging dates chronologically, filter out duplicate days, and count consecutive calendar days. If a gap occurs, the streak breaks. We track the current active streak and your all-time longest streak.
 
-### 5. Tone & Expression Indexes
+### 4. Tone & Expression Indexes
 We analyze word count, character lengths, and punctuation flags to identify typing habits.
 * **How it works:** 
   * **Shouting Rate:** Percentage of alphabetic messages typed entirely in uppercase.
