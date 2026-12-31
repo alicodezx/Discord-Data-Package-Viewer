@@ -42,3 +42,7 @@ We analyze word count, character lengths, and punctuation flags to identify typi
   * **Shouting Rate:** Percentage of alphabetic messages typed entirely in uppercase.
   * **Inquiry/Excitement Rates:** Frequency of messages containing `?` or `!`.
   * **Word Density:** The total character count of all words divided by the word count to determine your average characters per word.
+
+## License
+
+[MIT](LICENSE)
